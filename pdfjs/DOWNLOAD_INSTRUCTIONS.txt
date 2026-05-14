@@ -1,0 +1,9 @@
+PDF.js needs to be downloaded manually.
+
+Run this in PowerShell:
+
+  cd "D:\recall-extension\pdfjs"
+  Invoke-WebRequest -Uri "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.js" -OutFile "pdf.min.js"
+  Invoke-WebRequest -Uri "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.js" -OutFile "pdf.worker.min.js"
+
+Then reload the extension in chrome://extensions

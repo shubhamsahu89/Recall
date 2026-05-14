@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Recall",
+  "version": "0.2.0",
+  "description": "Vectorizes pages you read. Ask your browsing history anything.",
+  "permissions": ["tabs", "storage", "alarms", "notifications"],
+  "host_permissions": [
+    "http://localhost:11434/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "exclude_globs": ["*.pdf", "*.pdf?*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+   {
+  "matches": ["https://*/*", "http://*/*", "file:///*"],
+  "include_globs": ["*.pdf", "*.pdf?*"],
+  "js": ["pdfjs/pdf.min.js", "pdf-handler.js"],
+  "run_at": "document_idle"
+ }
+  ],
+  "web_accessible_resources": [{
+    "resources": ["pdfjs/pdf.worker.min.js"],
+    "matches": ["<all_urls>"]
+  }],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Recall",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
